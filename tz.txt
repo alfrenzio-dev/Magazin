@@ -1,0 +1,194 @@
+You are a senior backend engineer.
+Build a minimal but structurally correct monolithic Telegram shop system with:
+Telegram Bot
+Telegram WebApp (frontend)
+Admin panel
+REST API
+PostgreSQL (dev mode may use SQLite)
+No Docker
+No Redis
+No Celery
+No microservices
+No overengineering
+The system must be designed for low load: ~1000 users per month ~40 users per day
+Architecture must be clean and scalable later.
+Tech Stack
+Backend:
+FastAPI
+SQLAlchemy
+Pydantic
+Alembic (migrations)
+aiogram (long polling)
+Database:
+PostgreSQL (default)
+SQLite fallback in development
+Frontend:
+Simple HTML + CSS + Vanilla JS
+No React
+No frameworks
+Project Structure
+Generate full project structure:
+Копировать код
+
+app/
+  main.py
+  config.py
+  database.py
+  models/
+  schemas/
+  api/
+  services/
+  bot/
+  admin/
+  webapp/
+alembic/
+.env
+requirements.txt
+Functional Requirements
+User Flow (WebApp)
+View categories
+View products by category
+View product detail
+Add to cart (localStorage)
+Checkout
+Choose payment type:
+CASH (pay in store)
+MANUAL_TRANSFER (manual payment)
+Enter:
+name
+phone
+address (required only for MANUAL_TRANSFER)
+Create order
+See “My Orders”
+Order statuses:
+For CASH:
+reviewing
+preparing
+ready
+completed
+For MANUAL_TRANSFER:
+reviewing
+waiting_payment
+preparing
+shipping
+completed
+Reviews
+Users can:
+Leave rating (1–5)
+Leave comment
+Only if order status == completed
+Only if product was purchased
+Enforce this in backend.
+Admin Panel (separate route /admin)
+Admin can:
+Category:
+create
+activate/deactivate
+Product:
+create product card
+assign category
+Inventory:
+set price
+set quantity
+set visible (on/off)
+bulk enable all
+Orders:
+view orders
+change status manually
+trigger Telegram notification when status changes
+Database Models
+User:
+id
+telegram_id
+name
+phone
+is_admin
+Category:
+id
+name
+is_active
+Product:
+id
+name
+description
+category_id
+is_active
+Inventory:
+id
+product_id
+price
+quantity
+is_visible
+Order:
+id
+user_id
+status (enum)
+payment_type (enum)
+address (nullable)
+total_price
+created_at
+OrderItem:
+id
+order_id
+product_id
+price_at_purchase
+quantity
+Review:
+id
+user_id
+product_id
+rating (1–5)
+comment
+created_at
+Important Logic Rules
+Never trust frontend price.
+Recalculate total price at checkout.
+Save price_at_purchase.
+Reduce inventory quantity when order is created.
+Prevent negative stock.
+Validate review permission via completed orders.
+Telegram Bot
+Use aiogram
+Long polling
+Command /start
+Send button that opens WebApp
+Handle status update notifications
+WebApp
+Hosted by FastAPI static route
+Telegram WebApp integration
+Works via ngrok HTTPS URL
+No mock needed
+Environment
+.env must contain:
+BOT_TOKEN
+DATABASE_URL
+BASE_WEBAPP_URL
+ADMIN_IDS (comma separated telegram IDs)
+Deliverables
+Generate:
+All SQLAlchemy models
+All Pydantic schemas
+CRUD services
+API routes
+Admin routes
+Bot initialization
+Order status enum
+Database session handling
+Alembic config
+Basic HTML pages:
+category list
+product list
+product detail
+cart
+checkout
+my orders
+admin dashboard
+Code must be complete and runnable.
+Provide commands to:
+create venv
+install requirements
+run migrations
+run backend
+run bot
+Do not skip files. Do not simplify structure. Do not add unnecessary enterprise patterns. Keep it monolithic and clean.
+END PROMPT
